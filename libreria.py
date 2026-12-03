@@ -1,4 +1,5 @@
 import RPi.GPIO as GPIO
+import time
 
 class AlphaBot:
 
@@ -30,6 +31,12 @@ class AlphaBot:
         self.pwm_a.start(self._speed)
         self.pwm_b.start(self._speed)
 
+        self.DL = 16
+        self.DR = 19
+
+        GPIO.setup(self.DR, GPIO.IN, GPIO.PUD_UP)
+        GPIO.setup(self.DL, GPIO.IN, GPIO.PUD_UP)
+
         self.stop()
 
     @property
@@ -55,22 +62,25 @@ class AlphaBot:
         GPIO.output(self.IN4, GPIO.LOW)
 
     def forward(self):
-        GPIO.output(self.IN1, GPIO.HIGH)
-        GPIO.output(self.IN2, GPIO.LOW)
-        GPIO.output(self.IN3, GPIO.LOW)
-        GPIO.output(self.IN4, GPIO.HIGH)
+        if not self.obstacle_on_the_right() and not self.obstacle_on_the_left():
+            GPIO.output(self.IN1, GPIO.HIGH)
+            GPIO.output(self.IN2, GPIO.LOW)
+            GPIO.output(self.IN3, GPIO.LOW)
+            GPIO.output(self.IN4, GPIO.HIGH)
 
     def left(self):
-        GPIO.output(self.IN1, GPIO.HIGH)
-        GPIO.output(self.IN2, GPIO.LOW)
-        GPIO.output(self.IN3, GPIO.HIGH)
-        GPIO.output(self.IN4, GPIO.LOW)
+        if not self.obstacle_on_the_left():
+            GPIO.output(self.IN1, GPIO.HIGH)
+            GPIO.output(self.IN2, GPIO.LOW)
+            GPIO.output(self.IN3, GPIO.HIGH)
+            GPIO.output(self.IN4, GPIO.LOW)
 
     def right(self):
-        GPIO.output(self.IN1, GPIO.LOW)
-        GPIO.output(self.IN2, GPIO.HIGH)
-        GPIO.output(self.IN3, GPIO.LOW)
-        GPIO.output(self.IN4, GPIO.HIGH)
+        if not self.obstacle_on_the_right():
+            GPIO.output(self.IN1, GPIO.LOW)
+            GPIO.output(self.IN2, GPIO.HIGH)
+            GPIO.output(self.IN3, GPIO.LOW)
+            GPIO.output(self.IN4, GPIO.HIGH)
 
     def stop(self):
         GPIO.output(self.IN1, GPIO.LOW)
@@ -83,3 +93,11 @@ class AlphaBot:
         self.pwm_a.stop()
         self.pwm_b.stop()
         GPIO.cleanup()
+
+    def obstacle_on_the_right(self):
+        DR_status = GPIO.input(self.DR)
+        return DR_status == 0
+
+    def obstacle_on_the_left(self):
+        DL_status = GPIO.input(self.DL)
+        return DL_status == 0

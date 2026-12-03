@@ -45,3 +45,9 @@ Ci hanno chiesto di creare un sistema di login prima di controllare il robot.
 Ho creato il database `alphabot.db`, che contiene la tabella **utenti**, in cui ho salvato un paio di coppie username-password per poter accedere. Ho creato anche i file `server_db.py` e `client_db.py`, per testare la chiamata SQL, ma non servono a niente per il programma vero e proprio.
 
 Ho modificato i file di client e server originali per inserire la parte del login. Non ho ancora fatto niente sui sensori.
+
+### Giovedì 3 Dicembre
+
+I SENSORI FUNZIONANO!!!!
+
+Non misurano la distanza, ma rilevano se un oggetto il robot smette di muoversi in quella direzione.

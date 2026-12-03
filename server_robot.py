@@ -7,6 +7,10 @@ BUFFER_SIZE = 4096
 
 r = libreria.AlphaBot()
 
+def invia_distanza(connessione):
+    d = r.measure_distance()
+    connessione.send(f"{d}".encode())
+
 comandi = {
     "w": r.forward,
     "s": r.backward,
@@ -58,7 +62,10 @@ def main():
         print(f"<- {msg}")
 
         if msg.lower() in comandi:
-            comandi[msg.lower()]()
+            if msg.lower() == "m":
+                comandi[msg.lower()](c)
+            else:
+                comandi[msg.lower()]()
 
         if msg.upper() == "EXIT":
             break
