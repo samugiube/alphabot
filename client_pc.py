@@ -16,12 +16,12 @@ def on_press(key):
     try:
         c = key.char.lower()
     except AttributeError:
-        print("tasto senza lettera premuto")
+        # print("tasto senza lettera premuto")
         return
 
     if c in comandi and c != tasto_premuto:
         tasto_premuto = c
-        print(f"{c} premuto")
+        # print(f"{c} premuto")
         s.send(c.encode())
 
 def on_release(key):
@@ -33,11 +33,11 @@ def on_release(key):
     try:
         c = key.char.lower()
     except AttributeError:
-        print("tasto senza lettera rilasciato")
+        # print("tasto senza lettera rilasciato")
         return
 
     if c == tasto_premuto:
-        print(f"{c} rilasciato")
+        # print(f"{c} rilasciato")
         tasto_premuto = None
         s.send("p".encode())
 
@@ -54,6 +54,8 @@ def main():
     if msg == "Accesso negato":
         s.close()
         exit()
+
+    print("\n--------COMANDI--------\n -  W   >>   Avanti  -\n -  S   >>  Indietro -\n -  A   >>  Sinistra -\n -  D   >>   Destra  -\n -  L   >>  Accelera -\n -  K   >>  Rallenta -\n - ESC  >>    Esci   -\n\n")
 
     with keyboard.Listener(on_press=on_press, on_release=on_release) as listener:
         listener.join()

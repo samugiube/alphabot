@@ -33,7 +33,7 @@ def main():
 
     data = c.recv(BUFFER_SIZE)
     msg = data.decode()
-    print(msg)
+    # print(msg)
 
     username, password = msg.split("$")
     
@@ -47,19 +47,23 @@ def main():
             AND password = ?
     """, (username, password))
     row = cur.fetchone()
-    print(row)
+    # print(row)
 
     if not row:
+        print("L'utente ha sbagliato l'accesso")
         c.send("Accesso negato".encode())
         c.close()
+        s.close()
         exit()
 
     c.send("Accesso effettuato correttamente".encode())
 
+    print("Il robot è pronto a ricevere i comandi\n")
+
     while True:
         data = c.recv(BUFFER_SIZE)
         msg = data.decode()
-        print(f"<- {msg}")
+        # print(f"<- {msg}")
 
         if msg.lower() in comandi:
             if msg.lower() == "m":
@@ -71,6 +75,7 @@ def main():
             break
 
     c.close()
+    s.close()
 
 if __name__ == "__main__":
     main()
